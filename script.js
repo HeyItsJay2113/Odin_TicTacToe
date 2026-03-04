@@ -46,19 +46,22 @@ function createGameRules() {
 
 console.log(gameBoard.getBoard());
 
-while (gameOver === false){
-    if (currentPlayer === player1){
-let index = Number(prompt("make move(X)"));
-gameBoard.placeMark(index,"X")
-currentPlayer = player2
+while (!gameOver){
+
+let index = Number(prompt(`Make Move (${currentPlayer.pMarker}) 0-8:`));
+const moveSuccesful = gameBoard.placeMark(index, currentPlayer.pMarker)
+
+ if(!moveSuccesful){
+    console.log("Invalid Move, Try Again.");
+    continue;
+ }
+
 console.log(gameBoard.getBoard());
+// Only switch players if move was valid
+    currentPlayer = currentPlayer === player1 ? player2 : player1;
+
 }
-    else{
-   let index = Number(prompt("make move(O)"));
-gameBoard.placeMark(index,"O")
-console.log(gameBoard.getBoard());
-currentPlayer = player1
-}}
+
 
 
 
