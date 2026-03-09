@@ -11,6 +11,58 @@
 
 </head>
 <body>
+
+<form id="playerForm">
+  <fieldset>
+    <legend>Player 1</legend>
+
+    <label for="player1Name">Player Name</label>
+    <input type="text" id="player1Name" name="player1Name" required>
+
+    <p>Select Symbol:</p>
+    <label for="player1X" id="player1Symbol">
+      <input type="radio" id="player1X" name="player1Symbol" value="X" required>
+      X
+    </label>
+    <label for="player1O">
+      <input type="radio" id="player1O" name="player1Symbol" value="O">
+      O
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Player 2</legend>
+
+    <label for="player2Name">Player Name</label>
+    <input type="text" id="player2Name" name="player2Name" required>
+
+    <p>Select Symbol:</p>
+    <label for="player2X">
+      <input type="radio" id="player2X" name="player2Symbol" value="X" required>
+      X
+    </label>
+    <label for="player2O">
+      <input type="radio" id="player2O" name="player2Symbol" value="O">
+      O
+    </label>
+
+    <p>Bot / Player:</p>
+    <label for="bot">
+      <input type="radio" id="bot" name="botPlayer" value="bot" required>
+      Bot
+    </label>
+    <label for="player">
+      <input type="radio" id="player" name="botPlayer" value="player">
+      Player
+    </label>
+  </fieldset>
+
+  <button id="playGameButton" type="submit">Play Game</button>
+</form>
+<div class="playerDetailsContainer" id="playerDetailsContainer"></div>
+<button id="resetGameButton" class = "hidden" >Reset</button>
+<div id="gameBoardContainer" class="gameBoardContainer"></div>
+<div id="winnerAnnouncementContainer" class="winnerAnnouncementContainer"></div>
     
 </body>
 </html>

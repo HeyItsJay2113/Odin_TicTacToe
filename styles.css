@@ -1,0 +1,10 @@
+.gameBoardContainer{
+    display: grid;
+    grid-template-columns: repeat(3,250px);
+    grid-template-rows:  repeat(3,250px);
+    align-self: center;
+}
+
+.hidden{
+    display: none;
+}
