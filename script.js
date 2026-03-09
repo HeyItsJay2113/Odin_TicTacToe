@@ -28,11 +28,20 @@ function createPlayerFactory() {
 
     // Create Player 2 (can be bot or human)
     function createPlayer2() {
-        const playerName = document.getElementById("player2Name").value;
+       
         const symbol = document.querySelector('input[name="player2Symbol"]:checked').value;
         const isBot = document.querySelector('input[name="botPlayer"]:checked').value === "bot";
 
-        return new Player(playerName, symbol, isBot);
+        let playerName;
+
+    if (isBot) {
+        playerName = document.getElementById("player2Name").value + " *Bot*";
+    } else {
+        playerName = document.getElementById("player2Name").value;
+    }
+
+    return new Player(playerName, symbol, isBot);
+
     }
 
 
@@ -254,6 +263,9 @@ playerForm.addEventListener("submit", function(e) {
     DisplayController.displayPlayers();
 
 });
+
+
+
 
 const resetGameButton = document.getElementById("resetGameButton");
 resetGameButton.addEventListener("click", playGame.resetGame);
