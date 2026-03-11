@@ -1,9 +1,290 @@
+/* =====================================================
+   CSS VARIABLES / COLOUR SYSTEM
+   Global colour palette used throughout the UI
+===================================================== */
+
+:root {
+    --text-colour : #2f2f2f;
+    --bg-colour : #f4f4f4;
+    --bg-colour2:#ffffff;
+    --player1-colour: #dc7f9b;
+    --player2-colour: #f7934c;
+    --accent-colour: #648381;
+    --accent-colour2: #526c6b;
+}
+
+
+/* =====================================================
+   GLOBAL BASE STYLES
+   Basic styling applied to the whole page
+===================================================== */
+
+body{
+    background-color: var(--bg-colour);
+    color: var(--text-colour);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+
+/* =====================================================
+   PAGE STRUCTURE / LAYOUT
+   Main structural layout elements
+===================================================== */
+
+header{
+    text-align: center;
+}
+
+.hPink{
+    color: var(--player1-colour);
+}
+.hOrange{
+    color: var(--player2-colour);
+}
+
+/* Game board grid (3x3 tic-tac-toe layout) */
+
 .gameBoardContainer{
     display: grid;
     grid-template-columns: repeat(3,250px);
     grid-template-rows:  repeat(3,250px);
-    align-self: center;
+    gap: 0.1rem;
+    justify-self: center;
+    
 }
+
+
+
+
+/* =====================================================
+   PLAYER FORM SECTION
+   Layout and styling for player input forms
+===================================================== */
+
+.playerForm{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0.5rem;
+    text-align: center;
+    margin: 2rem;
+}
+
+
+/* Player 1 form styling */
+
+.player1Form{
+    border: 2px solid var(--player1-colour);
+    background-color: var(--bg-colour2);
+    padding: 2rem;
+    margin: 2rem;
+  
+}
+
+
+/* Player 2 form styling */
+
+.player2Form{
+    padding: 2rem;
+    border: 2px solid var(--player2-colour);
+    background-color: var(--bg-colour2);
+    margin: 2rem;
+}
+
+
+/* =====================================================
+   FORM INPUT STATES
+   Focus and checked states for player inputs
+===================================================== */
+
+/* Player 1 name input focus */
+
+.player1Name:focus {
+   outline: 2px solid var(--player1-colour);
+    border: none;
+}
+
+
+/* Player 2 name input focus */
+
+.player2Name:focus{
+    outline: 2px solid var(--player2-colour);
+    border: none;
+}
+
+
+/* Player 1 radio buttons */
+
+.player1Radio:focus{
+    accent-color: var(--player1-colour);
+}
+
+.player1Radio:checked{
+    accent-color: var(--player1-colour);
+}
+
+
+/* Player 2 radio buttons */
+
+.player2Radio:focus{
+    accent-color: var(--player2-colour);
+}
+
+.player2Radio:checked{
+    accent-color: var(--player2-colour);
+}
+
+
+/* Form legend styling */
+
+legend{
+    font-weight: bold;
+    background-color: var(--bg-colour2);
+    border: 2px solid var(--text-colour);
+    padding: 0.5rem;
+}
+
+
+/* =====================================================
+   BUTTON WRAPPERS
+   Layout containers for buttons
+===================================================== */
+
+.playGameButtonWrapper{
+    grid-column: span 2;
+    display: flex;
+    justify-self: center;
+}
+
+.resetButtonWrapper{
+    display: flex;
+    justify-self: center;
+}
+
+
+/* =====================================================
+   PLAYER INFO DISPLAY
+   Player details shown during the game
+===================================================== */
+
+.playerDetailsContainer{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+    gap:1rem
+}
+
+.player1{
+    border: 2px solid var(--player1-colour);
+    background-color: var(--bg-colour2);
+    margin: 1rem;
+}
+
+.player2{
+    border: solid 2px var(--player2-colour);
+    background-color: var(--bg-colour2);
+    margin: 1rem;
+}
+
+
+/* =====================================================
+   GAME BOARD TILES
+   Individual tile styling for the tic-tac-toe grid
+===================================================== */
+
+.tile{
+    font-size: xx-large;
+}
+
+
+/* Tile state when occupied by players */
+
+.tile.player1{
+    color:var(--player1-colour)
+}
+
+.tile.player2{
+    color:var(--player2-colour)
+}
+
+
+/* =====================================================
+   GAME RESULT STATES
+   Styling for win/tie situations
+===================================================== */
+
+/* Tie state */
+
+.tie{
+    color: var(--accent-colour);
+    background-color: var(--bg-colour2);
+    border:2px solid var(--accent-colour);
+    transition: 1s ease;
+}
+
+
+/* Winning tile highlight */
+
+.winning-tile{
+    border: solid 3px var(--accent-colour);
+    color: var(--accent-colour);
+    background-color: var(--bg-colour2);
+    animation: winPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes winPulse{
+    from{
+        transform: scale(0.95);
+    }
+
+    to{
+        transform: scale(1.005);
+    }
+}
+
+/* Winner announcement container */
+
+.winnerAnnouncementContainer{
+   text-align: center;
+   margin: 1rem;
+   padding: 1rem;
+    animation: winPulse 0.8s ease-in-out infinite alternate;
+  
+}
+
+
+/* =====================================================
+   BUTTON STYLES
+   Shared styles for play and reset buttons
+===================================================== */
+
+.resetButton,
+.playGameButton{
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    background-color: var(--accent-colour);
+    color: var(--bg-colour2);
+    border: none;
+    cursor: pointer;
+    margin: 2rem;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: large;
+}
+
+
+/* Button hover state */
+
+.resetButton:hover,
+.playGameButton:hover{
+    background-color: var(--accent-colour2);
+}
+
+
+/* =====================================================
+   UTILITY CLASSES
+   Small reusable helpers
+===================================================== */
+
+/* Hide elements (used for conditional UI display) */
 
 .hidden{
     display: none;

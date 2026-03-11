@@ -12,56 +12,66 @@
 </head>
 <body>
 
-<form id="playerForm">
-  <fieldset>
+  <header><h1>Tic<span class="hPink">-</span>Tac<span class="hOrange">-</span>Toe</h1></header>
+
+<form id="playerForm" class="playerForm">
+  <fieldset class = "player1Form">
     <legend>Player 1</legend>
 
     <label for="player1Name">Player Name</label>
-    <input type="text" id="player1Name" name="player1Name" required>
+    <input type="text" id="player1Name" name="player1Name" class="player1Name"required>
 
     <p>Select Symbol:</p>
     <label for="player1X" id="player1Symbol">
-      <input type="radio" id="player1X" name="player1Symbol" value="X" required>
+      <input type="radio" id="player1X" name="player1Symbol" value="X" class="player1Radio" required>
       X
     </label>
     <label for="player1O">
-      <input type="radio" id="player1O" name="player1Symbol" value="O">
+      <input type="radio" id="player1O" name="player1Symbol" value="O" class="player1Radio">
       O
     </label>
   </fieldset>
 
-  <fieldset>
+  <fieldset class = "player2Form">
     <legend>Player 2</legend>
 
     <label for="player2Name">Player Name</label>
-    <input type="text" id="player2Name" name="player2Name" required>
+    <input type="text" id="player2Name" name="player2Name" class="player2Name" required>
 
     <p>Select Symbol:</p>
     <label for="player2X">
-      <input type="radio" id="player2X" name="player2Symbol" value="X" required>
+      <input type="radio" id="player2X" name="player2Symbol" class="player2Radio" value="X" required>
       X
     </label>
     <label for="player2O">
-      <input type="radio" id="player2O" name="player2Symbol" value="O">
+      <input type="radio" id="player2O" name="player2Symbol" class="player2Radio" value="O">
       O
     </label>
 
     <p>Bot / Player:</p>
     <label for="bot">
-      <input type="radio" id="bot" name="botPlayer" value="bot" required>
+      <input type="radio" id="bot" name="botPlayer" value="bot" class="player2Radio" required>
       Bot
     </label>
     <label for="player">
-      <input type="radio" id="player" name="botPlayer" value="player">
+      <input type="radio" id="player" name="botPlayer" value="player" class="player2Radio">
       Player
     </label>
   </fieldset>
 
-  <button id="playGameButton" type="submit">Play Game</button>
+  <div class="playGameButtonWrapper"><button id="playGameButton"  class = "playGameButton" type="submit">Play Game</button></div>
 </form>
+
+
 <div class="playerDetailsContainer" id="playerDetailsContainer"></div>
-<button id="resetGameButton" class = "hidden" >Reset</button>
+
+
+<div class="resetButtonWrapper"><button id="resetGameButton" class = "resetButton hidden" >Reset</button></div>
+
+
 <div id="gameBoardContainer" class="gameBoardContainer"></div>
+
+
 <div id="winnerAnnouncementContainer" class="winnerAnnouncementContainer"></div>
     
 </body>
